@@ -12,7 +12,7 @@ sky:
     access-key-secret: your-access-key-secret
     bucket-name: your-bucket-name
   redis:
-    host: localhost
+    host: 192.168.167.128
     port: 6379
     password: 18825796768Pwl
     database: 10
