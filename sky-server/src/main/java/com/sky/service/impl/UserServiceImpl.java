@@ -65,16 +65,20 @@ public class UserServiceImpl implements UserService {
      * @return
      */
     private String getOpenid(String code){
-        //调用微信接口服务，获得当前微信用户的openid
-        Map<String, String> map = new HashMap<>();
-        map.put("appid",weChatProperties.getAppid());
-        map.put("secret",weChatProperties.getSecret());
-        map.put("js_code",code);
-        map.put("grant_type","authorization_code");
-        String json = HttpClientUtil.doGet(WX_LOGIN, map);
-
-        JSONObject jsonObject = JSON.parseObject(json);
-        String openid = jsonObject.getString("openid");
-        return openid;
+//        //调用微信接口服务，获得当前微信用户的openid
+//        Map<String, String> map = new HashMap<>();
+//        map.put("appid",weChatProperties.getAppid());
+//        map.put("secret",weChatProperties.getSecret());
+//        map.put("js_code",code);
+//        map.put("grant_type","authorization_code");
+//        String json = HttpClientUtil.doGet(WX_LOGIN, map);
+//
+//        JSONObject jsonObject = JSON.parseObject(json);
+//        String openid = jsonObject.getString("openid");
+//        return openid;
+        // 本地开发模拟伪造openid，code参数直接忽略
+        String mockOpenId = "mock_mini_00001";
+        log.info("本地模拟微信登录，忽略code={}, 使用mock openid={}", code, mockOpenId);
+        return mockOpenId;
     }
 }
