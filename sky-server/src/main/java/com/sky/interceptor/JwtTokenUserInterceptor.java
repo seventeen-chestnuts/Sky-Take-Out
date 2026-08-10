@@ -54,6 +54,7 @@ public class JwtTokenUserInterceptor implements HandlerInterceptor {
             return true;
         } catch (Exception ex) {
             //4、不通过，响应401状态码
+            log.error("JWT解析失败：", ex);  // 打印完整堆栈
             response.setStatus(401);
             return false;
         }
