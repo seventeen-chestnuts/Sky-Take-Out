@@ -42,6 +42,7 @@ public class DishController {
         List<DishVO> list = (List<DishVO>) redisTemplate.opsForValue().get(key);
         if(list != null && list.size() > 0){
             //如果存在，直接返回，无须查询数据库
+            log.info("exits");
             return Result.success(list);
         }
 
@@ -52,7 +53,7 @@ public class DishController {
         //如果不存在，查询数据库，将查询到的数据放入redis中
         list = dishService.listWithFlavor(dish);
         redisTemplate.opsForValue().set(key, list);
-
+        log.info("not exits");
         return Result.success(list);
     }
 
