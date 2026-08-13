@@ -439,7 +439,6 @@ JSONObject jsonObject=new JSONObject();
             String orderDish = x.getName() + "*" + x.getNumber() + ";";
             return orderDish;
         }).collect(Collectors.toList());
-
         // 将该订单对应的所有菜品信息拼接在一起
         return String.join("", orderDishList);
     }
