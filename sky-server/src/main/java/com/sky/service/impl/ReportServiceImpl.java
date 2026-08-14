@@ -7,6 +7,7 @@ import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.*;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.xssf.usermodel.XSSFRow;
@@ -168,7 +169,7 @@ public class ReportServiceImpl implements ReportService {
             orderCountList.add(orderCount);
             validOrderCountList.add(validOrderCount);
         }
-
+Integer total=orderCountList.stream().reduce(Integer::sum).get();
         //计算时间区间内的订单总数量
         Integer totalOrderCount = orderCountList.stream().reduce(Integer::sum).get();
 
@@ -224,7 +225,7 @@ public class ReportServiceImpl implements ReportService {
         List<Integer> numbers = salesTop10.stream().map(GoodsSalesDTO::getNumber).collect(Collectors.toList());
         String numberList = StringUtils.join(numbers, ",");
 
-        //封装返回结果数据
+//封装返回结果数据
         return SalesTop10ReportVO
                 .builder()
                 .nameList(nameList)
